@@ -34,6 +34,15 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});try{var c=localStorage.getItem('jbp_consent');if(c)gtag('consent','update',{analytics_storage:c});}catch(e){}
 gtag('js',new Date());gtag('config','G-78Z07QNJJK',{content_group:'pl',allow_google_signals:false,allow_ad_personalization_signals:false});
 </script>
+<!-- Meta Pixel (consent-aware) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+try{if(localStorage.getItem('jbp_consent')!=='granted')fbq('consent','revoke');}catch(e){fbq('consent','revoke');}
+fbq('init','2045236786081515');
+fbq('track','PageView');
+fbq('track','ViewContent',{content_ids:['mystic-devotion-500'],content_name:'Mystic Devotion: 500-piece art puzzle',content_type:'product',value:150,currency:'USD'});
+</script>
+<!-- End Meta Pixel -->
 <style>
 :root{--paper:#FBF6EE;--ink:#1d1b22;--mute:#6d6670;--rule:#ddd3c4;--night:#0f1424;--pink:#FF1493;--pinkt:#c80f75}
 *{box-sizing:border-box}
@@ -245,7 +254,7 @@ f.tabIndex=0;f.addEventListener('keydown',function(e){if(e.key==='ArrowRight')st
   <div class="policies">
   <p><b>Just B Puzzling</b>, marka Just B Inc., Brooklyn, NY. Kontakt: <a href="mailto:justbpuzzling@gmail.com">justbpuzzling@gmail.com</a> · <a href="https://www.instagram.com/basianadolna">Instagram</a>. Edycja amerykańska jest dostępna w przedsprzedaży na <a href="../">stronie angielskiej</a>.</p>
   <h3 id="prywatnosc">Prywatność</h3>
-  <p>Ta strona korzysta z Google Analytics do liczenia odwiedzin i kliknięć, z wyłączonymi funkcjami reklamowymi Google. Pliki cookie zapisujemy tylko za Twoją zgodą. Vercel Web Analytics liczy odsłony bez plików cookie. <a href="#" data-cookie-settings>Zmień ustawienia cookie</a>. Nie sprzedajemy żadnych danych. Aby zapytać o swoje dane, poprawić je lub je usunąć, napisz do nas.</p>
+  <p>Ta strona korzysta z Google Analytics do liczenia odwiedzin i kliknięć, z wyłączonymi funkcjami reklamowymi Google, oraz z Meta Pixel do mierzenia naszych reklam na Instagramie i Facebooku i pokazywania ich osobom, które odwiedziły stronę. Pliki cookie zapisujemy tylko za Twoją zgodą. Vercel Web Analytics liczy odsłony bez plików cookie. <a href="#" data-cookie-settings>Zmień ustawienia cookie</a>. Nie sprzedajemy żadnych danych. Aby zapytać o swoje dane, poprawić je lub je usunąć, napisz do nas.</p>
   </div>
 </footer>
 <script>
@@ -260,17 +269,18 @@ f.tabIndex=0;f.addEventListener('keydown',function(e){if(e.key==='ArrowRight')st
     if(el.tagName==='SUMMARY')p.faq_state=el.parentElement.open?'close':'open';
     try{gtag('event','button_click',p);}catch(err){}
     if(/buy\.stripe\.com/.test(href)){
+      try{fbq('track','InitiateCheckout',{content_ids:['mystic-devotion-500'],value:150,currency:'USD',num_items:1});}catch(err){}
       try{gtag('event','begin_checkout',{currency:'USD',value:150,items:[{item_id:'mystic-devotion-500',item_name:'Mystic Devotion: 500-piece art puzzle',price:150,quantity:1}],button_name:name});}catch(err){}
     }
   },true);
 })();
 </script>
 <script defer src="../_vercel/insights/script.js"></script>
-<div class="cc" id="cc" role="region" aria-label="Pliki cookie" hidden><p>Ta strona używa plików cookie Google Analytics do liczenia odwiedzin i kliknięć. Bez reklam, niczego nie sprzedajemy. <a href="#prywatnosc">Prywatność</a></p><button type="button" class="ok" data-c="granted">Akceptuję</button><button type="button" data-c="denied">Odrzucam</button></div>
+<div class="cc" id="cc" role="region" aria-label="Pliki cookie" hidden><p>Ta strona używa plików cookie Google Analytics i Meta Pixel do liczenia odwiedzin i mierzenia naszych reklam. Niczego nie sprzedajemy. <a href="#prywatnosc">Prywatność</a></p><button type="button" class="ok" data-c="granted">Akceptuję</button><button type="button" data-c="denied">Odrzucam</button></div>
 <script>
 (function(){var b=document.getElementById('cc');var c=null;try{c=localStorage.getItem('jbp_consent');}catch(e){}
 if(!c)b.hidden=false;
-b.addEventListener('click',function(e){var v=e.target.getAttribute('data-c');if(!v)return;try{localStorage.setItem('jbp_consent',v);}catch(err){}try{gtag('consent','update',{analytics_storage:v});}catch(err){}b.hidden=true;});
+b.addEventListener('click',function(e){var v=e.target.getAttribute('data-c');if(!v)return;try{localStorage.setItem('jbp_consent',v);}catch(err){}try{gtag('consent','update',{analytics_storage:v});}catch(err){}try{fbq('consent',v==='granted'?'grant':'revoke');}catch(err){}b.hidden=true;});
 document.querySelectorAll('[data-cookie-settings]').forEach(function(x){x.addEventListener('click',function(e){e.preventDefault();b.hidden=false;});});})();
 </script>
 </body>

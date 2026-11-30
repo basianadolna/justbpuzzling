@@ -41,6 +41,15 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});try{var c=localStorage.getItem('jbp_consent');if(c)gtag('consent','update',{analytics_storage:c});}catch(e){}
 gtag('js',new Date());gtag('config','G-78Z07QNJJK',{allow_google_signals:false,allow_ad_personalization_signals:false});
 </script>
+<!-- Meta Pixel (consent-aware) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+try{var jc=localStorage.getItem('jbp_consent'),tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'');if(jc==='denied'||(jc!=='granted'&&/^(Europe|Atlantic\/Reykjavik)/.test(tz)))fbq('consent','revoke');}catch(e){}
+fbq('init','2045236786081515');
+fbq('track','PageView');
+fbq('track','ViewContent',{content_ids:['mystic-devotion-500'],content_name:'Mystic Devotion: 500-piece art puzzle',content_type:'product',value:150,currency:'USD'});
+</script>
+<!-- End Meta Pixel -->
 <style>
 :root{--paper:#FBF6EE;--ink:#1d1b22;--mute:#6d6670;--rule:#ddd3c4;--night:#0f1424;--pink:#FF1493;--pinkt:#c80f75}
 *{box-sizing:border-box}
@@ -289,7 +298,7 @@ f.tabIndex=0;f.addEventListener('keydown',function(e){if(e.key==='ArrowRight')st
   <h3 id="refunds">Refunds</h3>
   <p>Preorders can be cancelled for a full refund until production begins. If your puzzle arrives damaged, email us a photo within 14 days and we'll replace it.</p>
   <h3 id="privacy">Privacy</h3>
-  <p>When you order, we receive your name, email, phone number and shipping address through Stripe, our payment processor. We use them only to fulfill your order and send order updates. We never sell your information. Payment card details are handled by Stripe and never stored by us. We only text you about your order. This site uses Google Analytics to count visits and clicks, with Google's ad features turned off; it sets cookies only if you accept them (visitors in the EU, UK and Switzerland are asked first). Vercel Web Analytics counts page views without cookies. <a href="#" data-cookie-settings>Change cookie settings</a>. To see, correct or delete your data, or to opt out of analytics, email us.</p>
+  <p>When you order, we receive your name, email, phone number and shipping address through Stripe, our payment processor. We use them only to fulfill your order and send order updates. We never sell your information. Payment card details are handled by Stripe and never stored by us. We only text you about your order. This site uses Google Analytics to count visits and clicks, with Google's ad features turned off, and the Meta Pixel to measure our Instagram and Facebook ads and show them to people who visited; it sets cookies only if you accept them (visitors in the EU, UK and Switzerland are asked first). Vercel Web Analytics counts page views without cookies. <a href="#" data-cookie-settings>Change cookie settings</a>. To see, correct or delete your data, or to opt out of analytics, email us.</p>
   <h3 id="terms">Terms</h3>
   <p>Sold by Just B Inc., New York. Prices are in USD; sales tax is calculated at checkout. Quantities are limited and orders are filled in the order received.</p>
   </div>
@@ -306,17 +315,18 @@ f.tabIndex=0;f.addEventListener('keydown',function(e){if(e.key==='ArrowRight')st
     if(el.tagName==='SUMMARY')p.faq_state=el.parentElement.open?'close':'open';
     try{gtag('event','button_click',p);}catch(err){}
     if(/buy\.stripe\.com/.test(href)){
+      try{fbq('track','InitiateCheckout',{content_ids:['mystic-devotion-500'],value:150,currency:'USD',num_items:1});}catch(err){}
       try{gtag('event','begin_checkout',{currency:'USD',value:150,items:[{item_id:'mystic-devotion-500',item_name:'Mystic Devotion: 500-piece art puzzle',price:150,quantity:1}],button_name:name});}catch(err){}
     }
   },true);
 })();
 </script>
 <script defer src="_vercel/insights/script.js"></script>
-<div class="cc" id="cc" role="region" aria-label="Cookies" hidden><p>This site uses Google Analytics cookies to count visits and clicks. No ads, nothing sold. <a href="#privacy">Privacy</a></p><button type="button" class="ok" data-c="granted">Accept</button><button type="button" data-c="denied">Decline</button></div>
+<div class="cc" id="cc" role="region" aria-label="Cookies" hidden><p>This site uses Google Analytics and Meta Pixel cookies to count visits and measure our ads. Nothing sold. <a href="#privacy">Privacy</a></p><button type="button" class="ok" data-c="granted">Accept</button><button type="button" data-c="denied">Decline</button></div>
 <script>
 (function(){var b=document.getElementById('cc');var c=null;try{c=localStorage.getItem('jbp_consent');}catch(e){}
 if(!c)b.hidden=false;
-b.addEventListener('click',function(e){var v=e.target.getAttribute('data-c');if(!v)return;try{localStorage.setItem('jbp_consent',v);}catch(err){}try{gtag('consent','update',{analytics_storage:v});}catch(err){}b.hidden=true;});
+b.addEventListener('click',function(e){var v=e.target.getAttribute('data-c');if(!v)return;try{localStorage.setItem('jbp_consent',v);}catch(err){}try{gtag('consent','update',{analytics_storage:v});}catch(err){}try{fbq('consent',v==='granted'?'grant':'revoke');}catch(err){}b.hidden=true;});
 document.querySelectorAll('[data-cookie-settings]').forEach(function(x){x.addEventListener('click',function(e){e.preventDefault();b.hidden=false;});});})();
 </script>
 </body>
