@@ -152,6 +152,30 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .soon h2{font-size:clamp(26px,3vw,36px);margin-bottom:10px}
 .soon p{color:var(--mute);margin:0 auto 14px;max-width:46ch}
 .soon a{color:var(--pinkt)}
+
+.stay{max-width:820px;margin:0 auto}
+.stay h2{font-size:clamp(30px,3.6vw,46px);margin-bottom:10px}.stay h2 em{color:var(--pinkt)}
+.stay .lede{color:var(--mute);margin:0 0 28px;max-width:52ch}
+.stay form{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+.stay .full{grid-column:1/-1}
+.stay label.f{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:15px}
+.stay label.f span.o{font-weight:400;color:var(--mute)}
+.stay input[type=text],.stay input[type=email],.stay input[type=tel],.stay select,.stay textarea{font:inherit;font-weight:400;font-size:16px;color:var(--ink);background:#fff;border:1px solid #b9ad9c;border-radius:10px;min-height:48px;padding:10px 14px;width:100%;box-sizing:border-box}
+.stay textarea{min-height:96px;resize:vertical}
+.stay fieldset{border:0;margin:0;padding:0}
+.stay legend{font-weight:700;font-size:15px;margin-bottom:10px;padding:0}
+.stay .chips{display:flex;flex-wrap:wrap;gap:10px}
+.stay .chips label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid #b9ad9c;border-radius:999px;background:#fff;cursor:pointer;font-size:15px}
+.stay .chips input{width:18px;height:18px;accent-color:var(--pinkt);margin:0}
+.stay .chips label:has(input:checked){border-color:var(--pinkt);background:#fde9f3}
+.stay .ok-row{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.5;color:var(--ink)}
+.stay .ok-row input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--pinkt)}
+.stay .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.stay button.btn{border:0;cursor:pointer;font:inherit;font-weight:700}
+.stay button.btn[disabled]{opacity:.6;cursor:wait}
+.stay .status{font-weight:700;margin:0}.stay .status.bad{color:#a3123d}.stay .status.good{color:#1c6b3a}
+.stay input:focus-visible,.stay select:focus-visible,.stay textarea:focus-visible{outline:3px solid var(--pinkt);outline-offset:2px}
+@media(max-width:640px){.stay form{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -259,7 +283,32 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
     <div class="k">Coming soon</div>
     <h2 id="soon-h">Prints, thank-you cards <em>and journals.</em></h2>
     <p>The same hand-drawn art, in more ways to keep it close. Sold originals will be available this way too.</p>
-    <p><a href="https://justbpainting.com/" data-track="soon_gallery">See the paintings</a> · <a href="https://www.instagram.com/basianadolna" data-track="soon_instagram">Follow along on Instagram</a></p>
+    <p><a href="https://justbpainting.com/" data-track="soon_gallery">See the paintings</a> · <a href="https://www.instagram.com/basianadolna" data-track="soon_instagram">Follow along on Instagram</a> · <a href="#stay" data-track="soon_stay">Get first word</a></p>
+  </div>
+</section>
+
+<section class="band" id="stay" aria-labelledby="stay-h" style="padding-top:0">
+  <div class="stay">
+    <h2 id="stay-h">Stay <em>in touch.</em></h2>
+    <p class="lede">New editions, restocks, puzzle nights in New York and the occasional note from the studio. Tell us a little about you so what we send is worth opening.</p>
+    <form id="stayForm" novalidate data-err-first="Please add your first name." data-sending="Sending…" data-done="Thank you. You're on the list, and we'll be in touch soon." data-again="Thanks again. We've updated your details." data-err-email="Please enter a valid email." data-err-consent="Please tick the email box so we can keep in touch." data-err-net="Something went wrong. Please try again, or email justbpuzzling@gmail.com.">
+      <label class="f"><span>First name</span><input type="text" name="first" autocomplete="given-name" required maxlength="80"></label>
+      <label class="f"><span>Last name <span class="o">(optional)</span></span><input type="text" name="last" autocomplete="family-name" maxlength="80"></label>
+      <label class="f"><span>Email</span><input type="email" name="email" autocomplete="email" required maxlength="200" inputmode="email"></label>
+      <label class="f"><span>Phone <span class="o">(optional)</span></span><input type="tel" name="phone" autocomplete="tel" maxlength="40"></label>
+      <label class="f"><span>ZIP code <span class="o">(optional)</span></span><input type="text" name="zip" autocomplete="postal-code" maxlength="20"></label>
+      <label class="f"><span>Birthday month <span class="o">(optional)</span></span><select name="birthday"><option value="">Choose</option><option value="01">January</option><option value="02">February</option><option value="03">March</option><option value="04">April</option><option value="05">May</option><option value="06">June</option><option value="07">July</option><option value="08">August</option><option value="09">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select></label>
+      <fieldset class="full"><legend>What caught your interest? Pick as many as you like.</legend><div class="chips"><label><input type="checkbox" name="interests" value="the_puzzle">The puzzle itself</label><label><input type="checkbox" name="interests" value="new_routine">A new routine</label><label><input type="checkbox" name="interests" value="brain_health">Brain health and focus</label><label><input type="checkbox" name="interests" value="nervous_system_reset">A nervous system reset</label><label><input type="checkbox" name="interests" value="digital_detox">A digital detox</label><label><input type="checkbox" name="interests" value="date_activity">A date night activity</label><label><input type="checkbox" name="interests" value="friend_activity">Something to do with friends</label><label><input type="checkbox" name="interests" value="family_activity">Family time</label><label><input type="checkbox" name="interests" value="gift">A gift for someone</label><label><input type="checkbox" name="interests" value="wall_art">Art to frame for my wall</label><label><input type="checkbox" name="interests" value="collecting_art">Collecting Basia's art</label><label><input type="checkbox" name="interests" value="other">Something else</label></div></fieldset>
+      <label class="f full" id="otherWrap" hidden><span>Something else? Tell us</span><input type="text" name="other" maxlength="300"></label>
+      <label class="f"><span>How did you find us? <span class="o">(optional)</span></span><select name="heard"><option value="">Choose</option><option value="instagram">Instagram</option><option value="tiktok">TikTok</option><option value="facebook">Facebook</option><option value="linkedin">LinkedIn</option><option value="friend">A friend</option><option value="event">An event or workshop</option><option value="search">Google or another search</option><option value="ai">ChatGPT or another AI assistant</option><option value="other">Somewhere else</option></select></label>
+      <label class="f full"><span>Anything else you want us to know? <span class="o">(optional)</span></span><textarea name="note" maxlength="500"></textarea></label>
+      <div class="hp" aria-hidden="true"><label>Leave empty<input type="text" name="honey" tabindex="-1" autocomplete="off"></label></div>
+      <label class="ok-row full"><input type="checkbox" name="emailConsent" required><span>Yes, email me about new editions, events and news from Just B Puzzling. I can unsubscribe any time.</span></label>
+      <label class="ok-row full"><input type="checkbox" name="smsConsent"><span>Yes, text me about launches and events at the number above. Message frequency varies, about 2 to 4 per month. Message and data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase.</span></label>
+      <div class="full"><button class="btn pink" type="submit" data-track="stay_submit">Keep me in the loop</button></div>
+      <p class="status full" id="stayStatus" role="status" aria-live="polite"></p>
+      <p class="small full" style="color:var(--mute);margin:0">We use what you share here only to stay in touch with you. We never sell it. See <a href="#privacy">Privacy</a>.</p>
+    </form>
   </div>
 </section>
 
@@ -290,6 +339,38 @@ document.getElementById('next').addEventListener('click',function(){step(1)});
 f.tabIndex=0;f.addEventListener('keydown',function(e){if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});})();
 </script>
 
+<script>
+/* Stay-in-touch form: saves to justbpainting.com/api/contact, fires GA4 generate_lead and Meta Lead. */
+(function(){
+  var f=document.getElementById('stayForm');if(!f)return;
+  var st=document.getElementById('stayStatus'),ow=document.getElementById('otherWrap'),btn=f.querySelector('button[type=submit]');
+  var API=/justbpainting\.com$/.test(location.hostname)?'/api/contact':'https://justbpainting.com/api/contact';
+  function say(t,k){st.textContent=t;st.className='status full'+(k?' '+k:'');}
+  f.addEventListener('change',function(e){if(e.target.value==='other'&&e.target.name==='interests'){ow.hidden=!e.target.checked;}});
+  f.addEventListener('submit',function(e){
+    e.preventDefault();var d=f.dataset;
+    var email=f.email.value.trim();
+    if(!f.first.value.trim()){say(d.errFirst,'bad');f.first.focus();return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){say(d.errEmail,'bad');f.email.focus();return;}
+    if(!f.emailConsent.checked){say(d.errConsent,'bad');f.emailConsent.focus();return;}
+    var ints=[].slice.call(f.querySelectorAll('input[name=interests]:checked')).map(function(x){return x.value;});
+    var body={first:f.first.value,last:f.last.value,email:email,phone:f.phone.value,zip:f.zip.value,birthday:f.birthday.value,interests:ints,other:f.other.value,heard:f.heard.value,note:f.note.value,emailConsent:true,smsConsent:f.smsConsent.checked,honey:f.honey.value,lang:document.documentElement.lang||'en',page:location.pathname};
+    btn.disabled=true;say(d.sending);
+    fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j};});})
+      .then(function(x){
+        btn.disabled=false;
+        if(!x.ok||!x.j.ok){say((x.j&&x.j.error)||d.errNet,'bad');return;}
+        say(x.j.already?d.again:d.done,'good');
+        try{gtag('event','generate_lead',{form_name:'stay_in_touch',interests:ints.join(','),page_lang:body.lang,sms_opt_in:body.smsConsent});}catch(err){}
+        try{fbq('track','Lead',{content_name:'stay_in_touch',content_category:ints.join(',')});}catch(err){}
+        f.reset();ow.hidden=true;
+      })
+      .catch(function(){btn.disabled=false;say(d.errNet,'bad');});
+  });
+})();
+</script>
+
 <footer>
   <div class="policies">
   <p><b>Just B Puzzling</b>, a Just B Inc. brand, Brooklyn, NY. Contact: <a href="mailto:justbpuzzling@gmail.com">justbpuzzling@gmail.com</a> · <a href="https://www.instagram.com/basianadolna">Instagram</a></p>
@@ -298,7 +379,7 @@ f.tabIndex=0;f.addEventListener('keydown',function(e){if(e.key==='ArrowRight')st
   <h3 id="refunds">Refunds</h3>
   <p>Preorders can be cancelled for a full refund until production begins. If your puzzle arrives damaged, email us a photo within 14 days and we'll replace it.</p>
   <h3 id="privacy">Privacy</h3>
-  <p>When you order, we receive your name, email, phone number and shipping address through Stripe, our payment processor. We use them only to fulfill your order and send order updates. We never sell your information. Payment card details are handled by Stripe and never stored by us. We only text you about your order. This site uses Google Analytics to count visits and clicks, with Google's ad features turned off, and the Meta Pixel to measure our Instagram and Facebook ads and show them to people who visited; it sets cookies only if you accept them (visitors in the EU, UK and Switzerland are asked first). Vercel Web Analytics counts page views without cookies. <a href="#" data-cookie-settings>Change cookie settings</a>. To see, correct or delete your data, or to opt out of analytics, email us.</p>
+  <p>When you order, we receive your name, email, phone number and shipping address through Stripe, our payment processor. We use them only to fulfill your order and send order updates. We never sell your information. Payment card details are handled by Stripe and never stored by us. We only text you about your order. This site uses Google Analytics to count visits and clicks, with Google's ad features turned off, and the Meta Pixel to measure our Instagram and Facebook ads and show them to people who visited; it sets cookies only if you accept them (visitors in the EU, UK and Switzerland are asked first). Vercel Web Analytics counts page views without cookies. <a href="#" data-cookie-settings>Change cookie settings</a>. To see, correct or delete your data, or to opt out of analytics, email us. If you join our list through the stay-in-touch form, we keep what you choose to share (name, email, and optionally phone, ZIP code, birthday month, interests and notes) to send you news about Just B Puzzling. We text you only if you tick the text box, and you can reply STOP at any time. Every email has an unsubscribe link.</p>
   <h3 id="terms">Terms</h3>
   <p>Sold by Just B Inc., New York. Prices are in USD; sales tax is calculated at checkout. Quantities are limited and orders are filled in the order received.</p>
   </div>

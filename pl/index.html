@@ -145,6 +145,30 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .soon h2{font-size:clamp(26px,3vw,36px);margin-bottom:10px}
 .soon p{color:var(--mute);margin:0 auto 14px;max-width:46ch}
 .soon a{color:var(--pinkt)}
+
+.stay{max-width:820px;margin:0 auto}
+.stay h2{font-size:clamp(30px,3.6vw,46px);margin-bottom:10px}.stay h2 em{color:var(--pinkt)}
+.stay .lede{color:var(--mute);margin:0 0 28px;max-width:52ch}
+.stay form{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+.stay .full{grid-column:1/-1}
+.stay label.f{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:15px}
+.stay label.f span.o{font-weight:400;color:var(--mute)}
+.stay input[type=text],.stay input[type=email],.stay input[type=tel],.stay select,.stay textarea{font:inherit;font-weight:400;font-size:16px;color:var(--ink);background:#fff;border:1px solid #b9ad9c;border-radius:10px;min-height:48px;padding:10px 14px;width:100%;box-sizing:border-box}
+.stay textarea{min-height:96px;resize:vertical}
+.stay fieldset{border:0;margin:0;padding:0}
+.stay legend{font-weight:700;font-size:15px;margin-bottom:10px;padding:0}
+.stay .chips{display:flex;flex-wrap:wrap;gap:10px}
+.stay .chips label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid #b9ad9c;border-radius:999px;background:#fff;cursor:pointer;font-size:15px}
+.stay .chips input{width:18px;height:18px;accent-color:var(--pinkt);margin:0}
+.stay .chips label:has(input:checked){border-color:var(--pinkt);background:#fde9f3}
+.stay .ok-row{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.5;color:var(--ink)}
+.stay .ok-row input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--pinkt)}
+.stay .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.stay button.btn{border:0;cursor:pointer;font:inherit;font-weight:700}
+.stay button.btn[disabled]{opacity:.6;cursor:wait}
+.stay .status{font-weight:700;margin:0}.stay .status.bad{color:#a3123d}.stay .status.good{color:#1c6b3a}
+.stay input:focus-visible,.stay select:focus-visible,.stay textarea:focus-visible{outline:3px solid var(--pinkt);outline-offset:2px}
+@media(max-width:640px){.stay form{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -152,7 +176,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 <a class="skip" href="#top">Przejdź do treści</a>
 <header class="bar">
   <a class="mark" href="#top">just B<i>.</i> puzzling</a>
-  <nav><a href="#historia">Historia</a><a href="#dla-kogo">Dla kogo</a><a href="../" hreflang="en" data-track="lang_en">EN</a></nav>
+  <nav><a href="#historia">Historia</a><a href="#dla-kogo">Dla kogo</a><a href="#stay">Kontakt</a><a href="../" hreflang="en" data-track="lang_en">EN</a></nav>
 </header>
 
 <main id="top" tabindex="-1">
@@ -236,7 +260,32 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
     <div class="k">Już wkrótce</div>
     <h2 id="soon-h">Printy, kartki z podziękowaniami <em>i dzienniki.</em></h2>
     <p>Ta sama ręcznie rysowana sztuka, na więcej sposobów. Sprzedane oryginały też będą dostępne w tej formie.</p>
-    <p><a href="https://justbpainting.com/" data-track="soon_gallery">Zobacz obrazy</a> · <a href="https://www.instagram.com/basianadolna" data-track="soon_instagram">Obserwuj na Instagramie</a></p>
+    <p><a href="https://justbpainting.com/" data-track="soon_gallery">Zobacz obrazy</a> · <a href="https://www.instagram.com/basianadolna" data-track="soon_instagram">Obserwuj na Instagramie</a> · <a href="#stay" data-track="soon_stay">Zapisz się</a></p>
+  </div>
+</section>
+
+<section class="band" id="stay" aria-labelledby="stay-h" style="padding-top:0">
+  <div class="stay">
+    <h2 id="stay-h">Bądźmy <em>w kontakcie.</em></h2>
+    <p class="lede">Nowe edycje, polska edycja puzzli, wieczory z puzzlami i czasem wiadomość prosto z pracowni. Napisz nam coś o sobie, żeby to, co wysyłamy, było warte otwarcia.</p>
+    <form id="stayForm" novalidate data-err-first="Podaj swoje imię." data-sending="Wysyłam…" data-done="Dziękujemy. Jesteś na liście, odezwiemy się wkrótce." data-again="Dziękujemy. Zaktualizowaliśmy Twoje dane." data-err-email="Podaj poprawny adres e-mail." data-err-consent="Zaznacz zgodę na e-maile, żebyśmy mogli być w kontakcie." data-err-net="Coś poszło nie tak. Spróbuj ponownie albo napisz na justbpuzzling@gmail.com.">
+      <label class="f"><span>Imię</span><input type="text" name="first" autocomplete="given-name" required maxlength="80"></label>
+      <label class="f"><span>Nazwisko <span class="o">(opcjonalnie)</span></span><input type="text" name="last" autocomplete="family-name" maxlength="80"></label>
+      <label class="f"><span>E-mail</span><input type="email" name="email" autocomplete="email" required maxlength="200" inputmode="email"></label>
+      <label class="f"><span>Telefon <span class="o">(opcjonalnie)</span></span><input type="tel" name="phone" autocomplete="tel" maxlength="40"></label>
+      <label class="f"><span>Kod pocztowy <span class="o">(opcjonalnie)</span></span><input type="text" name="zip" autocomplete="postal-code" maxlength="20"></label>
+      <label class="f"><span>Miesiąc urodzin <span class="o">(opcjonalnie)</span></span><select name="birthday"><option value="">Wybierz</option><option value="01">Styczeń</option><option value="02">Luty</option><option value="03">Marzec</option><option value="04">Kwiecień</option><option value="05">Maj</option><option value="06">Czerwiec</option><option value="07">Lipiec</option><option value="08">Sierpień</option><option value="09">Wrzesień</option><option value="10">Październik</option><option value="11">Listopad</option><option value="12">Grudzień</option></select></label>
+      <fieldset class="full"><legend>Co Cię zainteresowało? Zaznacz, ile chcesz.</legend><div class="chips"><label><input type="checkbox" name="interests" value="the_puzzle">Same puzzle</label><label><input type="checkbox" name="interests" value="new_routine">Nowa rutyna</label><label><input type="checkbox" name="interests" value="brain_health">Zdrowie mózgu i skupienie</label><label><input type="checkbox" name="interests" value="nervous_system_reset">Reset układu nerwowego</label><label><input type="checkbox" name="interests" value="digital_detox">Cyfrowy detoks</label><label><input type="checkbox" name="interests" value="date_activity">Pomysł na randkę</label><label><input type="checkbox" name="interests" value="friend_activity">Coś do robienia ze znajomymi</label><label><input type="checkbox" name="interests" value="family_activity">Czas z rodziną</label><label><input type="checkbox" name="interests" value="gift">Prezent dla kogoś</label><label><input type="checkbox" name="interests" value="wall_art">Obraz do oprawienia na ścianę</label><label><input type="checkbox" name="interests" value="collecting_art">Kolekcjonowanie sztuki Basi</label><label><input type="checkbox" name="interests" value="other">Coś innego</label></div></fieldset>
+      <label class="f full" id="otherWrap" hidden><span>Coś innego? Napisz</span><input type="text" name="other" maxlength="300"></label>
+      <label class="f"><span>Skąd o nas wiesz? <span class="o">(opcjonalnie)</span></span><select name="heard"><option value="">Wybierz</option><option value="instagram">Instagram</option><option value="tiktok">TikTok</option><option value="facebook">Facebook</option><option value="linkedin">LinkedIn</option><option value="friend">Od znajomych</option><option value="event">Z wydarzenia lub warsztatów</option><option value="search">Z Google lub innej wyszukiwarki</option><option value="ai">Z ChatGPT lub innego asystenta AI</option><option value="other">Skądinąd</option></select></label>
+      <label class="f full"><span>Chcesz nam coś jeszcze powiedzieć? <span class="o">(opcjonalnie)</span></span><textarea name="note" maxlength="500"></textarea></label>
+      <div class="hp" aria-hidden="true"><label>Leave empty<input type="text" name="honey" tabindex="-1" autocomplete="off"></label></div>
+      <label class="ok-row full"><input type="checkbox" name="emailConsent" required><span>Tak, wysyłajcie mi e-maile o nowych edycjach, wydarzeniach i nowościach Just B Puzzling. Mogę zrezygnować w każdej chwili.</span></label>
+      <label class="ok-row full"><input type="checkbox" name="smsConsent"><span>Tak, wysyłajcie mi SMS-y o premierach i wydarzeniach na podany numer, około 2 do 4 miesięcznie. Mogą obowiązywać opłaty operatora. Odpisz STOP, aby zrezygnować. Zgoda nie jest warunkiem zakupu.</span></label>
+      <div class="full"><button class="btn pink" type="submit" data-track="stay_submit">Chcę być na bieżąco</button></div>
+      <p class="status full" id="stayStatus" role="status" aria-live="polite"></p>
+      <p class="small full" style="color:var(--mute);margin:0">Twoje dane wykorzystujemy tylko do kontaktu z Tobą. Nigdy ich nie sprzedajemy. Zobacz <a href="#prywatnosc">Prywatność</a>.</p>
+    </form>
   </div>
 </section>
 
@@ -250,11 +299,43 @@ document.getElementById('next').addEventListener('click',function(){step(1)});
 f.tabIndex=0;f.addEventListener('keydown',function(e){if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});})();
 </script>
 
+<script>
+/* Stay-in-touch form: saves to justbpainting.com/api/contact, fires GA4 generate_lead and Meta Lead. */
+(function(){
+  var f=document.getElementById('stayForm');if(!f)return;
+  var st=document.getElementById('stayStatus'),ow=document.getElementById('otherWrap'),btn=f.querySelector('button[type=submit]');
+  var API=/justbpainting\.com$/.test(location.hostname)?'/api/contact':'https://justbpainting.com/api/contact';
+  function say(t,k){st.textContent=t;st.className='status full'+(k?' '+k:'');}
+  f.addEventListener('change',function(e){if(e.target.value==='other'&&e.target.name==='interests'){ow.hidden=!e.target.checked;}});
+  f.addEventListener('submit',function(e){
+    e.preventDefault();var d=f.dataset;
+    var email=f.email.value.trim();
+    if(!f.first.value.trim()){say(d.errFirst,'bad');f.first.focus();return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){say(d.errEmail,'bad');f.email.focus();return;}
+    if(!f.emailConsent.checked){say(d.errConsent,'bad');f.emailConsent.focus();return;}
+    var ints=[].slice.call(f.querySelectorAll('input[name=interests]:checked')).map(function(x){return x.value;});
+    var body={first:f.first.value,last:f.last.value,email:email,phone:f.phone.value,zip:f.zip.value,birthday:f.birthday.value,interests:ints,other:f.other.value,heard:f.heard.value,note:f.note.value,emailConsent:true,smsConsent:f.smsConsent.checked,honey:f.honey.value,lang:document.documentElement.lang||'en',page:location.pathname};
+    btn.disabled=true;say(d.sending);
+    fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j};});})
+      .then(function(x){
+        btn.disabled=false;
+        if(!x.ok||!x.j.ok){say((x.j&&x.j.error)||d.errNet,'bad');return;}
+        say(x.j.already?d.again:d.done,'good');
+        try{gtag('event','generate_lead',{form_name:'stay_in_touch',interests:ints.join(','),page_lang:body.lang,sms_opt_in:body.smsConsent});}catch(err){}
+        try{fbq('track','Lead',{content_name:'stay_in_touch',content_category:ints.join(',')});}catch(err){}
+        f.reset();ow.hidden=true;
+      })
+      .catch(function(){btn.disabled=false;say(d.errNet,'bad');});
+  });
+})();
+</script>
+
 <footer>
   <div class="policies">
   <p><b>Just B Puzzling</b>, marka Just B Inc., Brooklyn, NY. Kontakt: <a href="mailto:justbpuzzling@gmail.com">justbpuzzling@gmail.com</a> · <a href="https://www.instagram.com/basianadolna">Instagram</a>. Edycja amerykańska jest dostępna w przedsprzedaży na <a href="../">stronie angielskiej</a>.</p>
   <h3 id="prywatnosc">Prywatność</h3>
-  <p>Ta strona korzysta z Google Analytics do liczenia odwiedzin i kliknięć, z wyłączonymi funkcjami reklamowymi Google, oraz z Meta Pixel do mierzenia naszych reklam na Instagramie i Facebooku i pokazywania ich osobom, które odwiedziły stronę. Pliki cookie zapisujemy tylko za Twoją zgodą. Vercel Web Analytics liczy odsłony bez plików cookie. <a href="#" data-cookie-settings>Zmień ustawienia cookie</a>. Nie sprzedajemy żadnych danych. Aby zapytać o swoje dane, poprawić je lub je usunąć, napisz do nas.</p>
+  <p>Ta strona korzysta z Google Analytics do liczenia odwiedzin i kliknięć, z wyłączonymi funkcjami reklamowymi Google, oraz z Meta Pixel do mierzenia naszych reklam na Instagramie i Facebooku i pokazywania ich osobom, które odwiedziły stronę. Pliki cookie zapisujemy tylko za Twoją zgodą. Vercel Web Analytics liczy odsłony bez plików cookie. <a href="#" data-cookie-settings>Zmień ustawienia cookie</a>. Nie sprzedajemy żadnych danych. Aby zapytać o swoje dane, poprawić je lub je usunąć, napisz do nas. Jeśli zapiszesz się przez formularz kontaktowy, przechowujemy to, co zdecydujesz się podać (imię, e-mail oraz opcjonalnie telefon, kod pocztowy, miesiąc urodzin, zainteresowania i notatkę), aby wysyłać Ci wiadomości o Just B Puzzling. SMS-y wysyłamy tylko po zaznaczeniu zgody; odpisz STOP, aby zrezygnować. Każdy e-mail zawiera link do wypisania się.</p>
   </div>
 </footer>
 <script>
