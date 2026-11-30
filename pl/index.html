@@ -269,6 +269,8 @@ f.tabIndex=0;f.addEventListener('keydown',function(e){if(e.key==='ArrowRight')st
     if(el.tagName==='SUMMARY')p.faq_state=el.parentElement.open?'close':'open';
     try{gtag('event','button_click',p);}catch(err){}
     if(/buy\.stripe\.com/.test(href)){
+      try{gtag('event','add_to_cart',{currency:'USD',value:150});}catch(err){}
+      try{fbq('track','AddToCart',{value:150,currency:'USD'});}catch(err){}
       try{fbq('track','InitiateCheckout',{content_ids:['mystic-devotion-500'],value:150,currency:'USD',num_items:1});}catch(err){}
       try{gtag('event','begin_checkout',{currency:'USD',value:150,items:[{item_id:'mystic-devotion-500',item_name:'Mystic Devotion: 500-piece art puzzle',price:150,quantity:1}],button_name:name});}catch(err){}
     }
