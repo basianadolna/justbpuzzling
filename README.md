@@ -1,6 +1,6 @@
 # justbpuzzling.com
 
-Static site for Just B Puzzling, Edition 01: Mystic Devotion (500 pieces, $150 preorder).
+Static site for Just B Puzzling, served at justbpainting.com/puzzling/ (Netlify proxy to this Vercel project), Edition 01: Mystic Devotion (500 pieces, $150 preorder).
 
 - `index.html`: English page. `pl/index.html`: Polish page.
 - Preorder buttons go to the Stripe Payment Link.

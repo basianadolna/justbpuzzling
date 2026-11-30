@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://justbpuzzling.com/sitemap.xml
+Sitemap: https://justbpainting.com/puzzling/sitemap.xml

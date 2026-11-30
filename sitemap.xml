@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://justbpuzzling.com/</loc><lastmod>2026-11-30</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://justbpuzzling.com/"/><xhtml:link rel="alternate" hreflang="pl" href="https://justbpuzzling.com/pl/"/></url>
-  <url><loc>https://justbpuzzling.com/pl/</loc><lastmod>2026-11-30</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://justbpuzzling.com/"/><xhtml:link rel="alternate" hreflang="pl" href="https://justbpuzzling.com/pl/"/></url>
+  <url><loc>https://justbpainting.com/puzzling/</loc><lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://justbpainting.com/puzzling/"/><xhtml:link rel="alternate" hreflang="pl" href="https://justbpainting.com/puzzling/pl/"/></url>
+  <url><loc>https://justbpainting.com/puzzling/pl/</loc><lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://justbpainting.com/puzzling/"/><xhtml:link rel="alternate" hreflang="pl" href="https://justbpainting.com/puzzling/pl/"/></url>
 </urlset>
